@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<title>Galaktikus Kávézó</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* ===== GLOBÁLIS STÍLUSOK ===== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+    background: 
+        radial-gradient(ellipse at top, #0a0018 0%, #000000 70%),
+        radial-gradient(ellipse at bottom, #12002b 0%, #000000 70%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ===== KOMPLEX CSILLAGOK ÉS GALAXIS HÁTTÉR ===== */
+.csillagok {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.csillag-reteg-1 {
+    background-image: 
+        radial-gradient(1px 1px at 5% 10%, #ffffff, transparent),
+        radial-gradient(1px 1px at 15% 80%, #ffffff, transparent),
+        radial-gradient(1px 1px at 25% 40%, #ffffff, transparent),
+        radial-gradient(1px 1px at 35% 60%, #ffffff, transparent),
+        radial-gradient(1px 1px at 45% 20%, #ffffff, transparent),
+        radial-gradient(1px 1px at 55% 90%, #ffffff, transparent),
+        radial-gradient(1px 1px at 65% 30%, #ffffff, transparent),
+        radial-gradient(1px 1px at 75% 70%, #ffffff, transparent),
+        radial-gradient(1px 1px at 85% 50%, #ffffff, transparent),
+        radial-gradient(1px 1px at 95% 15%, #ffffff, transparent);
+    opacity: 0.8;
+    animation: csillog 4s infinite alternate;
+}
+
+.csillag-reteg-2 {
+    background-image: 
+        radial-gradient(1.5px 1.5px at 10% 30%, #aaccff, transparent),
+        radial-gradient(1.5px 1.5px at 30% 85%, #aaccff, transparent),
+        radial-gradient(1.5px 1.5px at 50% 20%, #aaccff, transparent),
+        radial-gradient(1.5px 1.5px at 70% 65%, #aaccff, transparent),
+        radial-gradient(1.5px 1.5px at 90% 40%, #aaccff, transparent);
+    opacity: 0.5;
+    animation: csillog 5s infinite alternate-reverse;
+}
+
+.csillag-reteg-3 {
+    background-image: 
+        radial-gradient(2px 2px at 20% 50%, #ffccff, transparent),
+        radial-gradient(2px 2px at 40% 10%, #ffccff, transparent),
+        radial-gradient(2px 2px at 60% 80%, #ffccff, transparent),
+        radial-gradient(2px 2px at 80% 25%, #ffccff, transparent);
+    opacity: 0.3;
+    animation: csillog 7s infinite alternate;
+}
+
+.kodfelho {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(143, 92, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(0, 234, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255, 102, 0, 0.08) 0%, transparent 60%);
+    filter: blur(40px);
+}
+
+@keyframes csillog {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+@keyframes lebeg {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+
+/* ===== FEJLÉC ===== */
+fejlec {
+    text-align: center;
+    padding: 30px 20px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(143, 92, 255, 0.3);
+    margin-bottom: 30px;
+}
+
+fejlec h1 {
+    font-size: 42px;
+    margin: 0;
+    background: linear-gradient(90deg, #8f5cff, #00eaff, #ffcc00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 30px rgba(143, 92, 255, 0.5);
+    letter-spacing: 1px;
+}
+
+fejlec p {
+    font-size: 18px;
+    opacity: 0.8;
+    max-width: 600px;
+    margin: 10px auto 0;
+}
+
+/* ===== FŐ LAYOUT ===== */
+.fo-tartalom {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1400px;
+    margin: 0 auto 50px;
+    padding: 0 20px;
+}
+
+@media (max-width: 1100px) {
+    .fo-tartalom {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .fo-tartalom {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== KATEGÓRIA PANELEK ===== */
+.panel {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(143, 92, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    height: fit-content;
+}
+
+.panel:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 12px 40px rgba(0, 0, 0, 0.4),
+        0 0 30px rgba(143, 92, 255, 0.3);
+}
+
+.panel h2 {
+    margin-top: 0;
+    text-align: center;
+    font-size: 26px;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid rgba(143, 92, 255, 0.5);
+    background: linear-gradient(90deg, #8f5cff, #00eaff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.limitált h2 {
+    background: linear-gradient(90deg, #ffcc00, #ff6a00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ===== TERMÉK LISTA ===== */
+.termek {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background-color 0.2s;
+}
+
+.termek:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.termek-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.termek-nev {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.termek-ar {
+    font-size: 15px;
+    color: #ffcc00;
+    margin-top: 3px;
+}
+
+.limitált-jel {
+    display: inline-block;
+    background: linear-gradient(135deg, #ffcc00, #ff6a00);
+    color: #000;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-top: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.termek gomb {
+    background: linear-gradient(135deg, #8f5cff, #00eaff);
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 18px;
+    color: white;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.termek gomb:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(143, 92, 255, 0.7);
+}
+
+/* ===== KOSÁR ===== */
+#kosar {
+    min-height: 200px;
+}
+
+.kosar-tetel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border-left: 3px solid #8f5cff;
+}
+
+.kosar-tetel-info {
+    flex: 1;
+}
+
+.kosar-tetel-nev {
+    font-weight: 500;
+}
+
+.kosar-tetel-ar {
+    font-size: 14px;
+    color: #ffcc00;
+}
+
+.kosar-tetel-kezeles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.kosar-tetel input {
+    width: 60px;
+    padding: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    color: white;
+    text-align: center;
+}
+
+.kosar-tetel gomb {
+    background: rgba(255, 50, 50, 0.2);
+    border: 1px solid rgba(255, 100, 100, 0.5);
+    color: #ff6666;
+    border-radius: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.kosar-tetel gomb:hover {
+    background: rgba(255, 50, 50, 0.4);
+}
+
+#osszesen {
+    font-size: 32px;
+    color: #ffcc00;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+}
+
+/* ===== GOMBOK ===== */
+gomb.fo-gomb {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 30px;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ffcc00, #ff6a00);
+    color: #000;
+    transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(255, 102, 0, 0.3);
+}
+
+gomb.fo-gomb:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 102, 0, 0.5);
+    background: linear-gradient(135deg, #ffd633, #ff8533);
+}
+
+/* ===== FIZETÉS ===== */
+#fizetes {
+    display: none;
+    max-width: 500px;
+    margin: 40px auto;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+#raketa {
+    font-size: 60px;
+    animation: lebeg 2.5s ease-in-out infinite;
+    text-shadow: 0 0 30px gold;
+    margin-bottom: 10px;
+}
+
+.fizetes-input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.fizetes-input:focus {
+    outline: none;
+    border-color: #8f5cff;
+    box-shadow: 0 0 10px rgba(143, 92, 255, 0.5);
+}
+
+.kicsi-mezo {
+    width: calc(50% - 5px);
+    text-align: center;
+    display: inline-block;
+}
+
+.kozepes-mezo {
+    width: calc(33.333% - 5px);
+    text-align: center;
+    display: inline-block;
+}
+
+.fizetes-cimke {
+    text-align: left;
+    display: block;
+    margin-bottom: 5px;
+    margin-top: 10px;
+    opacity: 0.9;
+    font-size: 14px;
+}
+
+.fizetes-cim-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+/* ===== RESZPONZÍV KORREKCIÓK ===== */
+@media (max-width: 768px) {
+    fejlec h1 {
+        font-size: 32px;
+    }
+    
+    .fo-tartalom {
+        padding: 0 15px;
+        gap: 20px;
+    }
+    
+    .panel {
+        padding: 20px;
+    }
+    
+    .termek {
+        padding: 10px 0;
+    }
+    
+    .kicsi-mezo, .kozepes-mezo {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    .fizetes-cim-container {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- Háttér elemek -->
+<div class="csillagok csillag-reteg-1"></div>
+<div class="csillagok csillag-reteg-2"></div>
+<div class="csillagok csillag-reteg-3"></div>
+<div class="kodfelho"></div>
+
+<fejlec>
+    <h1>☕ Galaktikus Kávézó 🚀</h1>
+    <p>Fedezd fel az univerzum legjobb ízeit - a csillagok között!</p>
+</fejlec>
+
+<div class="fo-tartalom">
+    <!-- Normál kávék -->
+    <div class="panel">
+        <h2>Kávék</h2>
+        <div id="kavek"></div>
+    </div>
+
+    <!-- Normál desszertek -->
+    <div class="panel">
+        <h2>Desszertek</h2>
+        <div id="desszertek"></div>
+    </div>
+
+    <!-- Limitált kiadású termékek -->
+    <div class="panel limitált">
+        <h2>🚀 Limitált Kiadású 🚀</h2>
+        <div id="limitált"></div>
+    </div>
+
+    <!-- Kosár -->
+    <div class="panel">
+        <h2>🛒 Kosár</h2>
+        <div id="kosar"></div>
+        <h3>Összesen: <span id="osszesen">0</span> Ft</h3>
+        <gomb class="fo-gomb" onclick="fizetesMegjelenitese()">🚀 Fizetés</gomb>
+    </div>
+</div>
+
+<!-- Fizetési űrlap -->
+<div id="fizetes" class="panel">
+    <div id="raketa">🚀</div>
+    <h2>Intergalaktikus Fizetés</h2>
+    
+    <span class="fizetes-cimke">Teljes név</span>
+    <input class="fizetes-input" placeholder="Teljes név" id="nev">
+    
+    <span class="fizetes-cimke">E-mail cím</span>
+    <input class="fizetes-input" placeholder="email@cím.hu" id="email" type="email">
+    
+    <span class="fizetes-cimke">Telefonszám</span>
+    <input class="fizetes-input" placeholder="+36 20 123 4567" id="telefon">
+    
+    <!-- Címadatok rész -->
+    <h3 style="text-align: left; margin-top: 25px; margin-bottom: 15px;">📬 Szállítási cím</h3>
+    
+    <span class="fizetes-cimke">Irányítószám</span>
+    <input class="fizetes-input" placeholder="1234" id="iranyitoszam" maxlength="4"
+           oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+    
+    <span class="fizetes-cimke">Város</span>
+    <input class="fizetes-input" placeholder="Budapest" id="varos">
+    
+    <span class="fizetes-cimke">Utca, házszám</span>
+    <input class="fizetes-input" placeholder="Galaxis utca 42." id="utca">
+    
+    <span class="fizetes-cimke">Emelet, ajtó (opcionális)</span>
+    <input class="fizetes-input" placeholder="1. emelet 3. ajtó" id="emelet">
+    
+    <!-- Fizetési információk -->
+    <h3 style="text-align: left; margin-top: 25px; margin-bottom: 15px;">💳 Fizetési információk</h3>
+    
+    <span class="fizetes-cimke">Kártyaszám</span>
+    <input class="fizetes-input" placeholder="1234 5678 9012 3456" id="kartya" maxlength="19">
+    
+    <div class="fizetes-cim-container">
+        <div style="flex: 1;">
+            <span class="fizetes-cimke">Lejárat (HH/ÉÉ)</span>
+            <input class="fizetes-input" placeholder="HH/ÉÉ" id="lejarat" maxlength="5">
+        </div>
+        <div style="flex: 1;">
+            <span class="fizetes-cimke">CVC</span>
+            <input class="fizetes-input" maxlength="3" placeholder="CVC" id="cvc"
+                   oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+        </div>
+    </div>
+    
+    <gomb class="fo-gomb" onclick="rendeles()">🌌 Megrendelés</gomb>
+    
+    <p style="font-size: 12px; opacity: 0.7; margin-top: 15px;">
+        A rendelésedet intergalaktikus csomagolásban küldjük el a megadott címre 3-5 csillagközi napon belül.
+    </p>
+</div>
+
+<script>
+// Termékek adatbázisa
+const termekek = {
+    kavek: [
+        ["Espresso", 700],
+        ["Americano", 800],
+        ["Cappuccino", 900],
+        ["Latte", 950],
+        ["Irish kávé", 1100],
+        ["Mocha", 1100],
+        ["Jeges kávé", 1200],
+        ["Vaníliás latte", 1150],
+        ["Karamellás latte", 1150]
+    ],
+    desszertek: [
+        ["Csokis brownie", 900],
+        ["Sajttorta", 1000],
+        ["Macaron", 850],
+        ["Croissant", 700],
+        ["Muffin", 750],
+        ["Tiramisu", 1100],
+        ["Panna cotta", 950],
+        ["Galaktikus süti", 1300],
+        ["Kókuszgolyó", 800]
+    ],
+    limitált: [
+        ["Fekete lyuk kávé", 2000, true],
+        ["Csillagporos latte", 1800, true],
+        ["Androméda kapucsínó", 1900, true],
+        ["Napfény torta", 2200, true],
+        ["Holdkő süti", 2100, true],
+        ["Kvazár krém", 2400, true],
+        ["Szupernova forró csoki", 1700, true],
+        ["Tejútrendszer csokitorta", 2300, true]
+    ]
+};
+
+let kosar = [];
+
+// Termékek megjelenítése
+function termekekMegjelenitese(lista, id, limitált = false) {
+    const elem = document.getElementById(id);
+    elem.innerHTML = '';
+    
+    lista.forEach(termek => {
+        const limitáltTermek = termek[2] || limitált;
+        elem.innerHTML += `
+        <div class="termek">
+            <div class="termek-info">
+                <span class="termek-nev">${termek[0]}</span>
+                <span class="termek-ar">${termek[1]} Ft</span>
+                ${limitáltTermek ? '<span class="limitált-jel">Limitált</span>' : ''}
+            </div>
+            <gomb onclick="kosarbaHelyezes('${termek[0]}',${termek[1]},${limitáltTermek})">+</gomb>
+        </div>`;
+    });
+}
+
+// Kosárba helyezés
+function kosarbaHelyezes(nev, ar, limitált = false) {
+    const tetel = kosar.find(i => i.nev === nev);
+    
+    if (tetel) {
+        tetel.mennyiseg++;
+    } else {
+        kosar.push({
+            nev,
+            ar,
+            mennyiseg: 1,
+            limitált: limitált
+        });
+    }
+    
+    kosarMegjelenitese();
+}
+
+// Kosár megjelenítése
+function kosarMegjelenitese() {
+    const elem = document.getElementById("kosar");
+    elem.innerHTML = "";
+    
+    let osszeg = 0;
+    
+    if (kosar.length === 0) {
+        elem.innerHTML = '<p style="text-align:center; opacity:0.7;">A kosár üres</p>';
+    } else {
+        kosar.forEach(tetel => {
+            osszeg += tetel.ar * tetel.mennyiseg;
+            elem.innerHTML += `
+            <div class="kosar-tetel">
+                <div class="kosar-tetel-info">
+                    <div class="kosar-tetel-nev">${tetel.nev} ${tetel.limitált ? '🚀' : ''}</div>
+                    <div class="kosar-tetel-ar">${tetel.ar} Ft/db</div>
+                </div>
+                <div class="kosar-tetel-kezeles">
+                    <input type="number" min="1" value="${tetel.mennyiseg}"
+                        onchange="mennyisegFrissites('${tetel.nev}', this.value)">
+                    <gomb onclick="tetelEltavolitas('${tetel.nev}')">Törlés</gomb>
+                </div>
+            </div>`;
+        });
+    }
+    
+    document.getElementById("osszesen").textContent = osszeg;
+}
+
+// Mennyiség frissítése
+function mennyisegFrissites(nev, ertek) {
+    const tetel = kosar.find(i => i.nev === nev);
+    if (tetel) {
+        tetel.mennyiseg = Math.max(1, parseInt(ertek) || 1);
+        kosarMegjelenitese();
+    }
+}
+
+// Tétel eltávolítása
+function tetelEltavolitas(nev) {
+    kosar = kosar.filter(i => i.nev !== nev);
+    kosarMegjelenitese();
+}
+
+// Fizetés megjelenítése
+function fizetesMegjelenitese() {
+    if (kosar.length === 0) {
+        alert("A kosár üres! Adj hozzá termékeket a fizetéshez.");
+        return;
+    }
+    
+    document.getElementById("fizetes").style.display = "block";
+    window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: 'smooth'
+    });
+}
+
+// Megrendelés
+function rendeles() {
+    const nev = document.getElementById("nev").value;
+    const email = document.getElementById("email").value;
+    const telefon = document.getElementById("telefon").value;
+    const iranyitoszam = document.getElementById("iranyitoszam").value;
+    const varos = document.getElementById("varos").value;
+    const utca = document.getElementById("utca").value;
+    const kartya = document.getElementById("kartya").value;
+    
+    // E-mail validálás
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    
+    // Kötelező mezők ellenőrzése
+    if (!nev || !email || !telefon || !iranyitoszam || !varos || !utca || !kartya) {
+        alert("Kérlek töltsd ki az összes kötelező mezőt!");
+        return;
+    }
+    
+    if (!emailRegex.test(email)) {
+        alert("Kérlek érvényes e-mail címet adj meg!");
+        return;
+    }
+    
+    // Irányítószám ellenőrzése (4 számjegy)
+    if (iranyitoszam.length !== 4) {
+        alert("Az irányítószámnak 4 számjegyből kell állnia!");
+        return;
+    }
+    
+    // Fizetési animáció
+    const raketta = document.getElementById("raketa");
+    raketta.style.animation = "lebeg 0.5s ease-in-out";
+    
+    setTimeout(() => {
+        // Cím összeállítása
+        const emelet = document.getElementById("emelet").value;
+        let teljesCim = `${iranyitoszam} ${varos}, ${utca}`;
+        if (emelet) {
+            teljesCim += `, ${emelet}`;
+        }
+        
+        // Rendelési visszaigazolás
+        const rendelesSzam = 'GAL-' + Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+        const osszeg = document.getElementById("osszesen").textContent;
+        
+        const uzenet = `🚀 Köszönjük a rendelést, ${nev}!\n\n` +
+                      `Rendelési szám: ${rendelesSzam}\n` +
+                      `Összeg: ${osszeg} Ft\n` +
+                      `Szállítási cím: ${teljesCim}\n` +
+                      `Telefon: ${telefon}\n` +
+                      `E-mail: ${email}\n\n` +
+                      `A visszaigazolást elküldtük az e-mail címedre.\n` +
+                      `Az intergalaktikus kiszállítás 3-5 csillagközi napon belül a címedre érkezik!`;
+        
+        alert(uzenet);
+        
+        // Kosár ürítése
+        kosar = [];
+        kosarMegjelenitese();
+        
+        // Fizetési űrlap elrejtése
+        document.getElementById("fizetes").style.display = "none";
+        
+        // Űrlap mezők ürítése
+        document.getElementById("nev").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("telefon").value = "";
+        document.getElementById("iranyitoszam").value = "";
+        document.getElementById("varos").value = "";
+        document.getElementById("utca").value = "";
+        document.getElementById("emelet").value = "";
+        document.getElementById("kartya").value = "";
+        document.getElementById("lejarat").value = "";
+        document.getElementById("cvc").value = "";
+        
+        // Animáció visszaállítása
+        raketta.style.animation = "lebeg 2.5s ease-in-out infinite";
+    }, 1000);
+}
+
+// Kártyaszám formázása
+document.getElementById("kartya").addEventListener("input", function(e) {
+    let ertek = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+    let formazott = '';
+    
+    for (let i = 0; i < ertek.length; i++) {
+        if (i > 0 && i % 4 === 0) {
+            formazott += ' ';
+        }
+        formazott += ertek[i];
+    }
+    
+    e.target.value = formazott;
+});
+
+// Lejárati dátum formázása
+document.getElementById("lejarat").addEventListener("input", function(e) {
+    let ertek = e.target.value.replace(/[^0-9]/g, '');
+    
+    if (ertek.length >= 2) {
+        e.target.value = ertek.substring(0, 2) + '/' + ertek.substring(2, 4);
+    }
+});
+
+// Telefonszám formázása
+document.getElementById("telefon").addEventListener("input", function(e) {
+    let ertek = e.target.value.replace(/\s+/g, '').replace(/[^0-9+]/gi, '');
+    
+    // +36 formázás
+    if (ertek.startsWith('36')) {
+        ertek = '+' + ertek;
+    } else if (!ertek.startsWith('+') && ertek.length > 0) {
+        ertek = '+36 ' + ertek;
+    }
+    
+    // További formázás
+    let formazott = '';
+    for (let i = 0; i < ertek.length; i++) {
+        if (i === 3 || i === 5 || i === 8) {
+            formazott += ' ';
+        }
+        formazott += ertek[i];
+    }
+    
+    e.target.value = formazott.substring(0, 15); // Korlátozás
+});
+
+// Irányítószám automatikus ellenőrzése
+document.getElementById("iranyitoszam").addEventListener("blur", function(e) {
+    const irsz = e.target.value;
+    if (irsz.length === 4) {
+        // Valós irányítószámok ellenőrzése (példa)
+        const elsoKetto = irsz.substring(0, 2);
+        if (parseInt(elsoKetto) > 99 || parseInt(elsoKetto) < 1) {
+            alert("Az irányítószám első két számjegye 01 és 99 között lehet!");
+        }
+    }
+});
+
+// Oldal betöltésekor termékek megjelenítése
+window.onload = function() {
+    termekekMegjelenitese(termekek.kavek, "kavek");
+    termekekMegjelenitese(termekek.desszertek, "desszertek");
+    termekekMegjelenitese(termekek.limitált, "limitált", true);
+};
+</script>
+</body>
+</html>
